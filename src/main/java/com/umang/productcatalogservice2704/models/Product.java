@@ -5,7 +5,10 @@ import com.umang.productcatalogservice2704.dtos.FakestoreProductDto;
 import com.umang.productcatalogservice2704.dtos.ProductDTO;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.ManyToOne;
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
 
 @Entity
 public class Product extends BaseModel{
@@ -13,7 +16,7 @@ public class Product extends BaseModel{
     private String description;
     private Double price;
     private String imageUrl;
-    @ManyToOne(cascade = CascadeType.PERSIST)
+    @ManyToOne(cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
     private Category category;
     /*
     While creating a new product
