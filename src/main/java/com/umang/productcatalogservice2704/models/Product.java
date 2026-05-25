@@ -22,6 +22,17 @@ public class Product extends BaseModel{
     While creating a new product
      */
 
+    public Product() {
+    }
+
+    public Product(String name, String description, Double price, String imageUrl, Category category) {
+        this.name = name;
+        this.description = description;
+        this.price = price;
+        this.imageUrl = imageUrl;
+        this.category = category;
+    }
+
     public ProductDTO toProductDto(){
         /*
         This method is used to convert the Product object to a ProductDTO object.

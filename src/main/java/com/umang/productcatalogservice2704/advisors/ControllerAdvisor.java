@@ -18,7 +18,7 @@ throw new ProductNotExistException("Product with id " + id + " does not exist");
 
 
  */
-@RestControllerAdvice
+@ControllerAdvice
 public class ControllerAdvisor {
 
     /*

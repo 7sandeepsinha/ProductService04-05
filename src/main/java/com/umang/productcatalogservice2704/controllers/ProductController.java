@@ -36,6 +36,7 @@ public class ProductController {
         for(Product product: products){
             productDTOS.add(product.toProductDto());
         }
+
         return productDTOS;
     }
 
@@ -49,7 +50,6 @@ public class ProductController {
     @PostMapping("/products")
     public ProductDTO createProduct(@RequestBody ProductDTO productDto){
         Product product = productDto.toProduct();
-
         return productService.createProduct(product).toProductDto();
     }
     /*

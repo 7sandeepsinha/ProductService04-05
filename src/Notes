@@ -25,3 +25,40 @@ select p1_0.id,c1_0.id,cd1_0.id,cd1_0.created_at,cd1_0.description,cd1_0.last_up
      left join category c1_0 on c1_0.id=p1_0.category_id
      left join category_details cd1_0 on cd1_0.id=c1_0.category_details_id
  where p1_0.id=?
+
+
+
+Author and Book - foreign key
+A:B :: 1:M
+
+fetch author -> FETCH TYPE EAGER -> fetches author attributes as well as book attributes in a single query using join
+fetch author -> FETCH TYPE LAZY -> fetches only author attributes in the first query
+and when we access book attributes, it will fire another query to fetch book attributes
+
+Scenario -> N authors and fetch books for those N number of authors
+
+fetch type LAZY -> 1 query to fetch authors and N number of queries to fetch books for each author -> N+1 queries
+
+fetch type EAGER -> 1 query to fetch authors and books using join -> 1 query [ Solution 1 ]
+fetch type LAZY and fetch Mode JOIN -> 1 query to fetch authors and books using join -> 1 query [ Solution 2 ]
+Custom Query type JOIN FETCH -> 1 query to fetch authors and books using join -> 1 query [ Solution 3 ]
+
+------------------------------------------------------------
+
+TEST class -
+1. @WebMvcTest(className.class)
+2. 2 dependencies -> MockMvc and ObjectMapper [ in specific scenarios ]
+3. Create a MockitoBean of the dependency of the class you are testing
+    For example - ProductController depends on ProductService
+    We will create a MockitoBean of ProductService and inject it into ProductController
+4. Add the actual class we are testing as a dependency using @Autowired
+5. Start writing tests for different scenarios
+       -- AAA
+       -- Arrange
+       -- Act
+       -- Assert
+
+
+
+
+

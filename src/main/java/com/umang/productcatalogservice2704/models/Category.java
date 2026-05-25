@@ -20,6 +20,14 @@ public class Category extends BaseModel{
     @OneToOne(fetch = FetchType.EAGER)
     private CategoryDetails categoryDetails;
 
+    public Category(String name, String description) {
+        this.name = name;
+        this.description = description;
+    }
+
+    public Category() {
+    }
+
     /*
     I want to fetch a category from the db
     id, name, description
